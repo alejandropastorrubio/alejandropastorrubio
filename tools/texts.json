@@ -1,0 +1,12 @@
+[
+  {"id": "name1", "text": "Alejandro", "font": "Charter-Roman", "size": 90},
+  {"id": "name2", "text": "Pastor Rubio", "font": "Charter-Roman", "size": 90},
+  {"id": "marx", "text": "Marx", "font": "Charter-Roman", "size": 64},
+  {"id": "beforepay", "text": "BeforePay", "font": "Charter-Roman", "size": 64},
+  {"id": "naga", "text": "naga", "font": "Charter-Roman", "size": 64},
+  {"id": "shift1", "text": "Shift", "font": "Charter-Roman", "size": 52},
+  {"id": "shift2", "text": "invariance", "font": "Charter-Roman", "size": 52},
+  {"id": "url_a", "text": "your-bank.com.", "font": "Menlo-Regular", "size": 19},
+  {"id": "url_b", "text": "secure-pay.co", "font": "Menlo-Bold", "size": 19},
+  {"id": "url_c", "text": "/pay", "font": "Menlo-Regular", "size": 19}
+]
