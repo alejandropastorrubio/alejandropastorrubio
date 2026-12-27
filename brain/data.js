@@ -231,6 +231,55 @@ const BRAIN = {
    ]
   },
   {
+   "id": "quant",
+   "owner": "aleetreny",
+   "repo": "quant-hack",
+   "name": "Quant trading game",
+   "region": "checks",
+   "pos": [
+    -0.3,
+    0.42,
+    0.46
+   ],
+   "award": "1st place in round 3, G-Research London Quant Challenge",
+   "text": "Strategies for a trading game where taking a reward locks you out for the next 15 rounds: exact optimal stopping, then teams that coordinate without talking.",
+   "fact": "2nd, 6th and 1st in the three rounds, in a team of five.",
+   "stack": [
+    "Python",
+    "NumPy",
+    "pandas"
+   ],
+   "readme": [
+    "Every round the server offers a reward.",
+    "Accepting it adds the reward to your score and locks you out for the next 15 rounds; the game lasts 2000 rounds.",
+    "The whole problem is deciding when a reward is worth 15 rounds of waiting.",
+    "With n rounds left, the value of the game satisfies",
+    "For an exponential reward the expectation has a closed form, so the full 2000-round threshold table is exact and takes milliseconds to build.",
+    "Mid-game the threshold is about 20.1 (the top 13% of rewards).",
+    "It rises in the last few dozen rounds, when only one accept is left, and drops to 0 on the final round.",
+    "Because ranking used the best score over many runs, and every team that solved the DP exactly tied to the cent on every run, we accepted slightly above the exact threshold (KAPPA = 1.03).",
+    "This de-correlates our score from that group, so on the luckiest run we can finish ahead of it instead of tying.",
+    "Same DP, but the distribution is unknown.",
+    "starts from a prior fitted to rewards mined from the public leaderboard in earlier runs (a normal distribution, mean about -0.2, sd 1);",
+    "checks that prior against every reward it sees and falls back to the empirical distribution if the data disagree;",
+    "accepts slightly above the risk-neutral threshold (KAPPA = 1.07), again because the best score counted.",
+    "The decision rule works on the exact DP of the fitted distribution, and only the distribution itself is learned online.",
+    "If exactly one team accepts, it is paid; if two or more accept, nobody is paid and all of them are locked out.",
+    "Thresholds from round 1 are useless here, because every team that uses them asks for the same large rewards and collides.",
+    "The submitted script is a coordinated system rather than a single-team policy.",
+    "Several of our teams run the same file with a different role, and they never collide with each other:",
+    "Every decision depends only on the round number and the reward, which all teams see.",
+    "Each copy can therefore replay the whole group's schedule, including who is locked and when.",
+    "One team in the group claims mid-size rewards (3 to 15).",
+    "Every other reward is claimed by the free team of the group with the lowest id.",
+    "In practice one of our teams claims nearly every round, so a rival claim usually collides and pays nobody, while rewards that rivals leave alone are paid to us.",
+    "Before settling on this, we built an order-invariant adaptive learner, kept in research/ (see Research below).",
+    "It tracks rivals by their score values, so it does not depend on the order of the list.",
+    "From that it learns the chance that nobody else claims each reward size, and it randomises to avoid lockstep collisions.",
+    "research/r2.py: hidden-distribution learners, priors, threshold multipliers."
+   ]
+  },
+  {
    "id": "shift",
    "repo": "shift-invariance-by-design",
    "name": "Shift invariance by design",
@@ -346,6 +395,25 @@ const BRAIN = {
     "To do this, the structure is based on three sources of information: Police, Sensors, Weather.",
     "Finally, we can see that this system allows us to make it scalable to large scales."
    ]
+  },
+  {
+   "id": "caption",
+   "repo": "image-captioning",
+   "name": "Image captioning",
+   "region": "vision",
+   "pos": [
+    -0.24,
+    -0.02,
+    -0.74
+   ],
+   "text": "Looks at a photo and writes a sentence about it, following the Show and Tell architecture on the COCO dataset.",
+   "fact": "Deep learning course project, in a team of three.",
+   "stack": [
+    "Python",
+    "PyTorch",
+    "COCO"
+   ],
+   "readme": []
   },
   {
    "id": "race",
@@ -473,6 +541,13 @@ const BRAIN = {
   },
   {
    "a": "volatility",
+   "b": "quant",
+   "via": [
+    "NumPy"
+   ]
+  },
+  {
+   "a": "volatility",
    "b": "shift",
    "via": [
     "NumPy",
@@ -488,8 +563,36 @@ const BRAIN = {
    ]
   },
   {
+   "a": "volatility",
+   "b": "caption",
+   "via": [
+    "PyTorch"
+   ]
+  },
+  {
+   "a": "quant",
+   "b": "shift",
+   "via": [
+    "NumPy"
+   ]
+  },
+  {
    "a": "shift",
    "b": "data4good",
+   "via": [
+    "PyTorch"
+   ]
+  },
+  {
+   "a": "shift",
+   "b": "caption",
+   "via": [
+    "PyTorch"
+   ]
+  },
+  {
+   "a": "data4good",
+   "b": "caption",
    "via": [
     "PyTorch"
    ]

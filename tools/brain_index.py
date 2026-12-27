@@ -12,23 +12,24 @@ from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
-RAW = "https://raw.githubusercontent.com/alejandropastorrubio/{}/HEAD/{}"
+RAW = "https://raw.githubusercontent.com/{}/{}/HEAD/{}"
 # manifest entry -> label. Python itself is left out: it would join almost everything.
 LIBS = {"fastapi": "FastAPI", "starlette": "Starlette", "torch": "PyTorch", "numpy": "NumPy", "scipy": "SciPy",
         "react": "React", "vite": "Vite", "vitest": "Vitest", "typescript": "TypeScript", "pytest": "pytest"}
-SKIP = re.compile(r"^(authors?|run it|try it|set ?up|quick start|install|licen[cs]e|repository|project structure|team|learn more|data$|about this copy|what is here|contribut|files)", re.I)
+SKIP = re.compile(r"^(authors?|run it|try it|set ?up|quick start|install|licen[cs]e|repository|project structure|team|learn more|data$|about this copy|what is here|contribut|files|running|minimal setup|presequisites|caption generation)", re.I)
 # operational lines, file paths and the names of people in a demo
 NOISE = re.compile(r"http| · |docs/|\.env|\.md\b|_[A-Z]|Ctrl|laptop|Roberto|Alonso|Bernardo|/police|/rescue|openspec|tunnel|rehears|&nbsp", re.I)
 PER_REPO = 34
 STOP = set("a an and are as at be by for from has have how in is it its of on or that the this to was what when where which who will with you your".split())
 
 
-def fetch(repo, name):
+def fetch(r, name):
+    repo = r["repo"]
     if CACHE:
         f = CACHE / f"{repo}.{name}"
         return f.read_text() if f.exists() else ""
     try:
-        return urllib.request.urlopen(RAW.format(repo, name)).read().decode()
+        return urllib.request.urlopen(RAW.format(r.get("owner", "alejandropastorrubio"), repo, name)).read().decode()
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return ""
@@ -64,9 +65,9 @@ def main():
     d = json.loads((ROOT / "tools" / "brain_repos.json").read_text())
     libs, docs = {}, {}
     for r in d["repos"]:
-        r["readme"] = sentences(fetch(r["repo"], "README.md"))
-        deps = set(re.findall(r'^\s*"?([a-z][a-z0-9-]*)', fetch(r["repo"], "pyproject.toml") + "\n" + fetch(r["repo"], "requirements.txt"), re.M))
-        pkg = fetch(r["repo"], "package.json")
+        r["readme"] = sentences(fetch(r, "README.md"))
+        deps = set(re.findall(r'^\s*"?([a-z][a-z0-9-]*)', fetch(r, "pyproject.toml") + "\n" + fetch(r, "requirements.txt"), re.M))
+        pkg = fetch(r, "package.json")
         if pkg:
             p = json.loads(pkg)
             deps |= set(p.get("dependencies", {})) | set(p.get("devDependencies", {}))

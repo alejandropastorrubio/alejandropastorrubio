@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), byId = Object.fromEntries(BRAIN.repos.map(r => [r.id, r]));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const repoUrl = r => 'https://github.com/alejandropastorrubio/' + r.repo;
+const repoUrl = r => `https://github.com/${r.owner || 'alejandropastorrubio'}/${r.repo}`;
 const region = id => BRAIN.regions.find(x => x.id === id);
 const linksOf = id => BRAIN.links.filter(l => l.a === id || l.b === id).map(l => ({ to: l.a === id ? l.b : l.a, via: l.via }));
 
@@ -77,10 +77,10 @@ if (gl) {
 const V = (a) => new THREE.Vector3(...a), small = innerWidth < 760, R = BrainShape.rng(77);
 gl.setClearColor(0x0f1729);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(36, 1, .02, 30);
-const U = { uT: { value: 0 }, uForm: { value: still ? 1 : 0 }, uPx: { value: 1 }, uDim: { value: 1 }, uWave: { value: new THREE.Vector4(0, 0, 0, 9) }, uHot: { value: new Array(10).fill(0) } };
+const U = { uT: { value: 0 }, uForm: { value: still ? 1 : 0 }, uPx: { value: 1 }, uDim: { value: 1 }, uWave: { value: new THREE.Vector4(0, 0, 0, 9) }, uHot: { value: BRAIN.repos.map(() => 0) } };
 const attr = (g, o) => { for (const k in o) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(o[k][0]), o[k][1])); return g; };
 const COL = `const vec3 NIGHT=vec3(.2,.27,.42),BLUE=vec3(.42,.52,.74),IVORY=vec3(.95,.93,.89),GOLD=vec3(.86,.71,.36);`;
-const mat = (vs, fs, o = {}) => new THREE.ShaderMaterial({ uniforms: U, vertexShader: 'uniform float uT,uForm,uPx,uDim;uniform vec4 uWave;uniform float uHot[10];' + COL + vs, fragmentShader: 'uniform float uT,uDim;' + COL + fs, transparent: true, depthWrite: false, ...o });
+const mat = (vs, fs, o = {}) => new THREE.ShaderMaterial({ uniforms: U, vertexShader: 'uniform float uT,uForm,uPx,uDim;uniform vec4 uWave;uniform float uHot[' + BRAIN.repos.length + '];' + COL + vs, fragmentShader: 'uniform float uT,uDim;' + COL + fs, transparent: true, depthWrite: false, ...o });
 const add = { blending: THREE.AdditiveBlending };
 
 // cortex, cerebellum and stem: lit points that scatter in and settle
