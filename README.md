@@ -1,8 +1,10 @@
 <p>
+<a href="https://alejandropastorrubio.github.io/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alejandropastorrubio/alejandropastorrubio/main/assets/hero-dark.svg">
-<img src="https://raw.githubusercontent.com/alejandropastorrubio/alejandropastorrubio/main/assets/hero-light.svg" width="100%" alt="Alejandro Pastor Rubio, AI Engineer, London. LLM agents, RAG and machine learning in production.">
+<img src="https://raw.githubusercontent.com/alejandropastorrubio/alejandropastorrubio/main/assets/hero-light.svg" width="100%" alt="Alejandro Pastor Rubio, AI engineer in London. LLM agents, RAG and machine learning in production. A brain where each neuron is a project: open it to travel through it in 3D.">
 </picture>
+</a>
 </p>
 
 I build LLM agents and keep them working in production. At MANGO I built an agentic system on AWS that served a high volume of concurrent users with zero production failures. I now build agentic AI for clients at RocaSalvatella, and I am studying for an MSc in Data Science and Machine Learning at UCL.
