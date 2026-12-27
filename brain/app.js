@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), byId = Object.fromEntries(BRAIN.repos.map(r => [r.id, r]));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const repoUrl = r => `https://github.com/${r.owner || 'alejandropastorrubio'}/${r.repo}`;
+const repoUrl = r => r.repo && `https://github.com/${r.owner || 'alejandropastorrubio'}/${r.repo}`;
 const region = id => BRAIN.regions.find(x => x.id === id);
 const linksOf = id => BRAIN.links.filter(l => l.a === id || l.b === id).map(l => ({ to: l.a === id ? l.b : l.a, via: l.via }));
 
@@ -11,8 +11,8 @@ $('#stops').innerHTML = BRAIN.repos.map(r => `<section class="stop" id="${r.id}"
   <p class="where">${region(r.region).lobe}: ${region(r.region).name.toLowerCase()}</p>
   <h2>${esc(r.name)}</h2>${r.award ? `<div class="award">${esc(r.award)}</div>` : ''}
   <p class="say">${esc(r.text)}</p><p>${esc(r.fact)}</p><p class="stack">${r.stack.map(esc).join(', ')}</p>
-  <ul class="syn" aria-label="Connected projects">${linksOf(r.id).map(l => `<li><a href="#${l.to}"><b>${esc(byId[l.to].name)}</b><span>${l.via.length ? esc(l.via.join(', ')) : 'closest README'}</span></a></li>`).join('')}</ul>
-  <p class="go"><a class="btn" href="${repoUrl(r)}">Code</a>${r.demo ? `<a href="${r.demo}">Live demo</a>` : ''}</p></div></section>`).join('');
+  <ul class="syn" aria-label="Connected projects">${linksOf(r.id).map(l => `<li><a href="#${l.to}"><b>${esc(byId[l.to].name)}</b><span>${l.via.length ? esc(l.via.join(', ')) : 'closest description'}</span></a></li>`).join('')}</ul>
+  <p class="go">${r.repo ? `<a class="btn" href="${repoUrl(r)}">Code</a>` : '<span>Code not public</span>'}${r.link ? `<a href="${r.link.url}">${esc(r.link.label)}</a>` : ''}${r.demo ? `<a href="${r.demo}">Live demo</a>` : ''}</p></div></section>`).join('');
 $('#regions').innerHTML = BRAIN.regions.map(g => `<a href="#${BRAIN.repos.find(r => r.region === g.id).id}" data-region="${g.id}">${g.name}</a>`).join('') + '<a href="#contact">Contact</a>';
 $('#labels').innerHTML = BRAIN.repos.map(r => `<a href="#${r.id}" data-id="${r.id}">${esc(r.name)}</a>`).join('');
 $('#ideas').innerHTML = ['voice agents', 'payment fraud', 'forecasting', 'research paper', 'hackathons he won'].map(t => `<button type="button">${t}</button>`).join('');
@@ -63,7 +63,7 @@ async function ask(query) {
     add('Verify', `its text says “${esc(cut(ev.text))}”`);
     await pause(900); if (me !== run) return;
     add('Answer', `<b>${esc(x.r.name)}</b>${ranked[1] && ranked[1] !== x ? `, then ${esc(ranked[1].r.name)}` : ''}`);
-    $('#answer').innerHTML = `${esc(x.r.text)} <a href="${repoUrl(x.r)}">Open the code</a>`; box.scrollTop = 1e4; return;
+    $('#answer').innerHTML = `${esc(x.r.text)} ${x.r.repo ? `<a href="${repoUrl(x.r)}">Open the code</a>` : 'Its code is not public.'}`; box.scrollTop = 1e4; return;
   }
 }
 $('#ask').addEventListener('submit', e => { e.preventDefault(); $('#q').blur(); ask($('#q').value); });

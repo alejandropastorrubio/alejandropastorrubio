@@ -280,6 +280,27 @@ const BRAIN = {
    ]
   },
   {
+   "id": "football",
+   "name": "Football possession",
+   "region": "checks",
+   "pos": [
+    0.34,
+    0.22,
+    0.32
+   ],
+   "text": "Team entry to a challenge by Metrica Sports and FC Barcelona: say which team has the ball in each of 199,319 video frames.",
+   "fact": "I built the team's test harness: every experiment states its goal before it runs, and all of them are judged the same way.",
+   "stack": [
+    "Python",
+    "NumPy"
+   ],
+   "link": {
+    "label": "The challenge",
+    "url": "https://github.com/metrica-sports/more-than-a-hack-2027"
+   },
+   "readme": []
+  },
+  {
    "id": "shift",
    "repo": "shift-invariance-by-design",
    "name": "Shift invariance by design",
@@ -457,6 +478,30 @@ const BRAIN = {
    ]
   },
   {
+   "id": "tennis",
+   "name": "Tennis analyst",
+   "region": "tools",
+   "pos": [
+    -0.34,
+    0.34,
+    -0.14
+   ],
+   "text": "Studies a tennis player from video and data: it follows the players, the ball and its bounces, and a chat agent answers questions by writing SQL.",
+   "fact": "Bachelor's thesis. The video tracking builds on TennisProject by Aviv Caspi.",
+   "stack": [
+    "Python",
+    "PyTorch",
+    "OpenCV",
+    "LangGraph",
+    "Streamlit"
+   ],
+   "link": {
+    "label": "What it builds on",
+    "url": "https://github.com/avivcaspi/TennisProject"
+   },
+   "readme": []
+  },
+  {
    "id": "expenses",
    "repo": "private-expenses",
    "name": "Private expenses",
@@ -541,16 +586,8 @@ const BRAIN = {
   },
   {
    "a": "volatility",
-   "b": "quant",
-   "via": [
-    "NumPy"
-   ]
-  },
-  {
-   "a": "volatility",
    "b": "shift",
    "via": [
-    "NumPy",
     "PyTorch",
     "SciPy"
    ]
@@ -570,10 +607,11 @@ const BRAIN = {
    ]
   },
   {
-   "a": "quant",
-   "b": "shift",
+   "a": "volatility",
+   "b": "tennis",
    "via": [
-    "NumPy"
+    "PyTorch",
+    "SciPy"
    ]
   },
   {
@@ -591,8 +629,30 @@ const BRAIN = {
    ]
   },
   {
+   "a": "shift",
+   "b": "tennis",
+   "via": [
+    "PyTorch",
+    "SciPy"
+   ]
+  },
+  {
    "a": "data4good",
    "b": "caption",
+   "via": [
+    "PyTorch"
+   ]
+  },
+  {
+   "a": "data4good",
+   "b": "tennis",
+   "via": [
+    "PyTorch"
+   ]
+  },
+  {
+   "a": "caption",
+   "b": "tennis",
    "via": [
     "PyTorch"
    ]
@@ -608,6 +668,16 @@ const BRAIN = {
   {
    "a": "tieout",
    "b": "volatility",
+   "via": []
+  },
+  {
+   "a": "quant",
+   "b": "data4good",
+   "via": []
+  },
+  {
+   "a": "football",
+   "b": "tennis",
    "via": []
   },
   {
