@@ -69,6 +69,7 @@ How shift-invariant is a CNN by design? Exact results without training, and what
 - [Two-tower recommender system](https://github.com/alejandropastorrubio/Two-Towers-Recommendation-System): dual-encoder recommender in JAX/Flax comparing retrieval and cold-start strategies. Co-authored paper, Radboud University.
 - [Data4Good](https://github.com/alejandropastorrubio/Data4Good): PyTorch model predicting traffic-accident probability from weather, police and road-sensor data. 2nd place, Berlin hackathon, team project.
 - [Quant trading game](https://github.com/aleetreny/quant-hack): round 3 winner, G-Research London Quant Challenge, in a team of five. Exact optimal stopping and coordinated play.
+- [Football possession](https://github.com/aleetreny/bcn-gradient-depression): which team has the ball in every frame of an FC Barcelona match. 23rd of 759 entries, More Than a Hack 2027, team project. [Interactive presentation](https://aleetreny.github.io/bcn-gradient-depression/)
 - [Image captioning](https://github.com/alejandropastorrubio/image-captioning): PyTorch model that writes a sentence about a photo, trained on COCO. Course project, in a team of three.
 
 <sub>Python · PyTorch · JAX/Flax · LangGraph · LangSmith · FastAPI · React · TypeScript · AWS · Azure · Terraform</sub>
