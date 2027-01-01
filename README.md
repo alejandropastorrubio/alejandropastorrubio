@@ -23,7 +23,7 @@ I build LLM agents and keep them working in production. At MANGO I built an agen
 </picture>
 </a>
 <p><a href="https://github.com/alejandropastorrubio/mistral-hack"><b>Marx</b></a><br>
-Real-time fact-checker for Parliament debates: live transcription, claim extraction, and agents that test each claim against primary sources. <b>1st place</b> among 100+ participants at Mistral's London hackathon, in a team of four.</p>
+Real-time fact-checker for Parliament debates, now called Arco: live transcription, claim extraction, and agents that test each claim against primary sources. <b>1st place</b> among 100+ participants at Mistral's London hackathon, in a team of four.</p>
 <sub>Python · Mistral (Voxtral, vision) · Starlette · Server-Sent Events</sub>
 </td>
 <td width="50%" valign="top">
@@ -63,6 +63,12 @@ How shift-invariant is a CNN by design? Exact results without training, and what
 </td>
 </tr>
 </table>
+
+## Being built now
+
+- [tieout](https://github.com/alejandropastorrubio/tieout): how much did Apple earn in fiscal 2009? $5.7bn and $8.2bn are both in its official filings. It checks every number an AI gives you about a company against the filing it came from.
+- [Volatility forecasting](https://github.com/alejandropastorrubio/volatility-forecasting): does a small transformer beat the formulas used for decades? On Bitcoin, no sign of it so far.
+- [Splitbrief](https://github.com/alejandropastorrubio/hybrid-race-planner): load your watch file and see where you won and lost time in a race of 8 runs and 8 workout stations. [Live page](https://alejandropastorrubio.github.io/hybrid-race-planner/)
 
 ## Also
 
