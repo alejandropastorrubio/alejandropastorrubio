@@ -16,7 +16,7 @@ RAW = "https://raw.githubusercontent.com/{}/{}/HEAD/{}"
 # manifest entry -> label. Python and NumPy are left out: they would join almost everything.
 LIBS = {"fastapi": "FastAPI", "starlette": "Starlette", "torch": "PyTorch", "scipy": "SciPy",
         "react": "React", "vite": "Vite", "vitest": "Vitest", "typescript": "TypeScript", "pytest": "pytest"}
-SKIP = re.compile(r"^(authors?|run it|try it|set ?up|quick start|install|licen[cs]e|repository|project structure|team|learn more|data$|about this copy|what is here|contribut|files|running|minimal setup|presequisites|caption generation)", re.I)
+SKIP = re.compile(r"^(authors?|run it|try it|set ?up|quick start|install|licen[cs]e|repository|project structure|team|learn more|keep reading|read it|where to (?:look|start)|check the numbers|data$|about this copy|what is here|contribut|files|running|minimal setup|presequisites|caption generation)", re.I)
 # operational lines, file paths and the names of people in a demo
 NOISE = re.compile(r"http| · |docs/|\.env|\.md\b|_[A-Z]|Ctrl|laptop|Roberto|Alonso|Bernardo|/police|/rescue|openspec|tunnel|rehears|&nbsp", re.I)
 PER_REPO = 34
@@ -40,6 +40,7 @@ def fetch(r, name):
 
 def sentences(md):
     md = re.sub(r"```.*?```", "\n\n", md, flags=re.S)
+    md = re.sub(r"</(?:h\d|p)>", "\n\n", md)
     keep, out = True, []
     for block in re.split(r"\n\s*\n|\n(?=\s*[-*|#>]|\s*\d+\. )", md):
         h = re.match(r"\s*#+\s*(.*)", block)
@@ -49,12 +50,13 @@ def sentences(md):
         if not keep or block.lstrip().startswith("|"):
             continue
         t = re.sub(r"!\[[^\]]*\]\([^)]*\)|<[^>]+>", " ", block)
+        t = re.sub(r"\s*\((?:\[[^\]]*\]\([^)]*\)(?:,\s*)?)+\)", "", t)  # "(file, file)" after a sentence
         t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
         t = re.sub(r"^\s*(>|[-*]|\d+\.)\s+", "", t.strip())
         t = re.sub(r"[*`]|(?<!\w)_|_(?!\w)", "", t)
         t = re.sub(r"\s+", " ", t).strip()
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", t):
-            if 35 <= len(s) <= 260 and s.count(" ") >= 5 and not NOISE.search(s):
+            if 35 <= len(s) <= 260 and s.count(" ") >= 5 and not s.endswith(":") and not NOISE.search(s):
                 out.append(s)
     return list(dict.fromkeys(out))[:PER_REPO]
 
